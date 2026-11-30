@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="465" viewBox="0 0 920 465" role="img" aria-labelledby="title desc">
+<title id="title">黒川温泉を形づくる二つの火山と水系</title><desc id="desc">阿蘇の火砕流堆積物と九重の地熱が温泉郷の成り立ちに関わる。田の原川は筑後川水系を通じ有明海に至る。模式図。</desc>
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0L10 4L0 8Z" fill="#526577"/></marker></defs>
+<rect width="920" height="465" rx="18" fill="#f7f5ef"/><g font-family="sans-serif" fill="#23364a" text-anchor="middle">
+<text x="460" y="42" font-size="24" font-weight="bold">黒川温泉を形づくる二つの火山と水系</text>
+<rect x="35" y="78" width="380" height="92" rx="12" fill="#e6ece0" stroke="#647b5c"/><text x="225" y="112" font-size="21" font-weight="bold">阿蘇火山 / Aso</text><text x="225" y="143" font-size="17">火砕流堆積物・高原の地盤</text>
+<rect x="505" y="78" width="380" height="92" rx="12" fill="#f4e3d7" stroke="#a86541"/><text x="695" y="112" font-size="21" font-weight="bold">九重火山 / Kuju</text><text x="695" y="143" font-size="17">温泉の熱源と考えられる</text>
+<path d="M225 170V202H360V224M695 170V202H560V224" stroke="#526577" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<rect x="245" y="230" width="430" height="83" rx="12" fill="#fff" stroke="#526577" stroke-width="2"/><text x="460" y="261" font-weight="bold" font-size="22">黒川温泉 / Kurokawa Onsen</text><text x="460" y="288" font-size="17">高原の渓谷・標高約700m</text>
+<path d="M460 313V339" stroke="#526577" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="35" y="350" width="850" height="64" rx="10" fill="#dcebf0" stroke="#56819b"/><text x="460" y="375" font-weight="bold" font-size="18">田の原川 → 筑後川水系（日田・久留米方面） → 有明海</text><text x="460" y="399" font-size="15">行政境界とは異なる、水の流れによる地域のつながり</text>
+<text x="460" y="442" font-size="14" fill="#526577">概念図 / Not to scale — 地下水経路や実際の地形断面は示さない</text></g></svg>
