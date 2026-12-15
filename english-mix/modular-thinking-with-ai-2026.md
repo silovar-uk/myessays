@@ -1,107 +1,122 @@
 ---
 id: modular-thinking-with-ai-2026
-title: "思考をモジュール化する — Don't knock down all the dominoes"
-subtitle: "Issue-based thinking, logical dependencies, and collaboration with AI"
+title: "「ここだけ直して」と頼んだのに — Why did AI rebuild everything?"
+subtitle: "From dominoes to a 1972 paper on software design"
 created: "2026-12-15"
 updated: "2026-12-15"
 type: "Conceptual Paper"
 status: "公開"
-abstract: "A polished output is not necessarily progress. 論点を検討の単位として管理し、論点間の依存関係を明確にすることで、人間とAIが以前の検討を生かして協働する方法を考える。"
+abstract: "Why does a small revision turn into a full redesign? AIとの対話で生まれた疑問を、software design and a hypothetical business planを通じて考える。"
 ---
 
-# 思考をモジュール化する — Don't knock down all the dominoes
+# 「ここだけ直して」と頼んだのに — Why did AI rebuild everything?
 
-## 1｜きれいに作り直すたびに、検討が失われる
+## 1｜修正を頼んだら、新築になった
 
-AIと一緒に資料を作っていると、部分を変えたときに、全部を一から考え直してしまう節がある。
+AIと資料を作っていると、部分を変えたときに全部を一から考え直してしまう節がある。
 
-Imagine that we are developing a competitive strategy for a service. We have already studied competitors, identified customer frustrations, and formed a hypothesis about differentiation. Then we notice a problem with the way we classify customers.
+Imagine researching competitors, identifying customer frustrations, and forming a hypothesis about differentiation. Then you notice a problem with your customer categories. You ask AI to change just that part.
 
-分類を変えたいだけなのに、新しい資料構成が提示され、以前の調査結果や仮説の一部が見えなくなる。This is a hypothetical example, not a report of an actual project.
+すると、新しい資料構成が出てくる。Looks great. But where did all the previous research go?
 
-A cleaner document is not necessarily a better investigation. If we lose track of what we found, what remains unknown, and why we put an idea on hold, we may have to repeat the same work.
+It's like asking someone to fix a leaking pipe and coming home to a completely new house. Some of the furniture is missing, too.
 
-大事なのは、きれいで完璧な成果物より、適切な積み上げ。We should evaluate the quality of the output and the progress of the investigation separately.
+これは特定の案件の記録ではなく、これまで感じた問題を具体化した例だ。At first, the solution seems simple: tell AI not to delete anything. But that instruction doesn't tell it what should change and what should remain.
 
-## 2｜論点を書き出し、人間が転がす
+**What does it actually mean to change just one part?**
 
-First, define the central question. An issue is a specific question we need to answer in order to address that central question.
+## 2｜レゴだと思ったら、ドミノだった
 
-競争戦略なら、競合は何を提供しているか、顧客に満たされていない需要はあるか、その需要を自社が満たせるか、といった問いが候補になる。Place these questions in an issue tree（論点ツリー）that makes their hierarchical relationships clear.
+最初に浮かんだのはレゴだった。You don't need to take an entire LEGO model apart just to replace one piece.
 
-Are these questions necessary? Are they at a similar level of detail? Should we replace one with a more useful question? こうした吟味を「論点を転がす」と呼びたい。
+But a business plan works differently. Change the number of customers, and projected revenue changes. Change the revenue, and projected profit changes.
 
-AI can generate alternatives, point out gaps, and offer different perspectives. But following a well-organized tree is not the same as building one yourself. どの問いを残すか、どう分解するか、相手にとっても必要かは、人間が自分で考えたい。
+むしろドミノに近い。If AI and I knock down the entire arrangement every time we need to fix something, we will never finish.
 
-Keep the questions flexible during exploration and use agreed questions as the basis for validation. ただし前提が崩れた場合は、理由を記録して問い自体を見直す。
+ただし、絶対に倒さないようにするのもおかしい。If the number of customers falls by half and the profit forecast remains unchanged, we are preserving a mistake, not preserving our work.
 
-## 3｜論証の構造は、説明の順番ではない
+必要なのは、倒してよい範囲と立てたままにすべき範囲の区別ではないか。
 
-Logical structure and presentation order are different things. 論点ツリーの段階では、説明の流れを最優先にしない。
+## 3｜1972年、すでに似た問題を考えた人がいた
 
-Suppose we want to support the claim that we should launch a new service. We might examine three propositions: there is demand, we can gain a competitive advantage, and the business can be profitable.
+計算機科学者デイヴィッド・パーナス（David Parnas）の1972年の論文が手がかりになる。[Original paper](https://doi.org/10.1145/361598.361623)
 
-紹介する順番は聞き手に合わせて変えられる。しかし、需要があるだけでは参入すべきだとはいえない。Even if all three conditions are necessary, they may not be sufficient. We must also consider risks and alternatives.
+He examined a small program that creates an index by rotating the words in each line and sorting the resulting lines. 例えば「赤い靴を買う」を「靴を買う 赤い」「買う 赤い 靴を」のように循環させる処理を想像するとよい。これは説明用の日本語の例である。
 
-論証では、主張（claim）、根拠（evidence）、論拠（warrant）を対応させる。Evidence supports a claim; a warrant explains why that evidence justifies the claim. 顧客の不満を示す調査があっても、購買行動につながるかは支払意思や代替手段などに左右される。
+The obvious approach is to divide the work into input, sorting, and output. つまり処理の順番に沿って分担する。
 
-An issue tree organizes questions. An argument structure shows how the answers, expressed as propositions, are supported. 複数の枝が同じ前提に依存するなら、その関係も記録する。A neat tree does not guarantee a sound argument.
+Parnas compared this with another approach: group design decisions that might change, such as the way text is stored, and expose only the operations other parts need. これが情報隠蔽（information hiding）である。
 
-説明の順番や納得感も大切だが、それは論証の妥当性を確認した上で考える。Logic should not be distorted to fit a compelling story.
+In his example, changing the storage format affects the entire system under the first design but can be confined to the storage module under the second. [Full-text reproduction](https://www.12000.org/my_notes/old_unix_notes/ACM_classics/may_96_criteria_to_be_used_in_decomposing_programms/index.html)
 
-## 4｜レゴからドミノへ――論理的な影響範囲を管理する
+単に仕事を細かく分けるだけでは足りない。How we draw the boundaries determines how much work needs to be redone later.
 
-最初はレゴの比喩で考えた。Reuse the existing pieces instead of rebuilding everything from scratch.
+この論文はソフトウェアの研究であり、AIを使った論点整理の効果を実証したものではない。それでも、説明順に沿った分担と、検討を再利用するための分担は違うのではないか、という問いが生まれる。
 
-But dominoes reveal another problem: changes can propagate. ある前提や結論を変更すると、それに依存する別の結論も再検討しなければならない。
+## 4｜架空の月額サービスで、何が倒れるか確かめる
 
-そこで思考をモジュール化する（modularize our thinking）。A module is a unit that can be examined and revised somewhat independently, with its connections to other units clearly defined.
+Let's try a hypothetical business plan for a subscription service, with three issues:
 
-競合調査、顧客需要の検討、採算の検討を別々の単位にする。If the demand estimate changes, the revenue forecast and profitability assessment may need to change as well. But verified facts about competitors' prices and features may remain useful.
+- A：What do competitors offer?
+- B：How many customers will buy our service?
+- C：Will the business be profitable?
 
-内部と接続条件を分けて管理する。Even if the conclusion stays the same, a change in the strength of the evidence or the scope of the claim may affect other modules. 結論・前提・確度・適用条件の差分を確認する。
+競合の月額料金は1,000円、自社は1,200円。一人当たりの月間変動費は200円、月間固定費は18万円とする。All these numbers are hypothetical.
 
-The domino metaphor has limits. Real arguments are not always linear. Several pieces of evidence may support one claim, and a shared assumption may affect multiple branches. 実際の依存関係に沿って影響範囲を捉える必要がある。
+Now revise expected customers from 200 to 150. Monthly profit = customers × (price − variable cost per customer) − fixed costs.
 
-## 5｜分担するためには、先に分担できる構造を作る
+| Item | Before | After |
+| --- | ---: | ---: |
+| A：Competitor's monthly price | 1,000円 | 1,000円 |
+| B：Expected customers | 200 | 150 |
+| C：Monthly revenue | 24万円 | 18万円 |
+| C：Monthly profit | 2万円 | −3万円 |
 
-Collaboration requires more than assigning tasks. 人とAIが別々に検討しても、何を受け取り、何を検討し、何を返すのかが明確でなければ、結果を接続できない。
+顧客数を変更すると、黒字・赤字の判定まで変わった。We cannot revise B and leave C untouched. But under these assumptions, the competitor's price is unchanged, so there is no reason to repeat that part of A.
 
-今後の運用案として、各論点に次の情報を記録したい。
+逆に、顧客分類を二つから三つに変えても、全体の顧客数や推計の確度、その他の計算条件が変わらなければ、Cの結果は変わらない。An internal change is not necessarily a change to the information another issue depends on.
 
-| Item | What to record |
-| --- | --- |
-| 識別番号と問い | The question to be answered |
-| Input conditions | 前提、依存する論点、定義 |
-| 検討内容 | Hypotheses, claims, evidence, warrants, counterarguments |
-| Status | 確認済み、未検証、保留、棄却 |
-| 出力条件 | Provisional conclusion, confidence, scope, connection to the higher-level claim |
-| Change history | 何を、なぜ変えたか |
+ここで確かめたのは仮定の下での計算と依存関係であり、AIの作業時間や修正精度を測った実験ではない。Nor does an expected loss automatically rule out market entry. Investment periods and alternatives also matter.
 
-Humans decide the central question, module boundaries, connections, and final acceptance. AI can help with additional research, arguments, counterarguments, and identifying what a change affects.
+The right question is not whether to change one thing or everything. It is which other issues depend on the change.
 
-AIが構造上の問題を見つけたときには、黙って作り直すのではなく、理由と変更案を提示する。
+## 5｜資料の順番ではなく、論点を仕事の単位にする
 
-When revising a module, identify the other issues that depend on it, directly or indirectly, and preserve unaffected work. 棄却した仮説や保留事項も、判断理由が将来役立つなら残す。
+ここで役立つのが論点ツリー（issue tree）だ。Start with a central question and break it into smaller questions that help answer it.
 
-分担は、作業時間を減らすだけのものではない。It also defines who makes which decisions and where the results of each investigation are stored.
+問いを並べ替え、分解し、必要性を吟味する。この作業を「論点を転がす」と呼びたい。Humans should decide which questions matter, whether the connections make sense, and whether the audience will recognize the need to answer them. AI can generate alternatives, raise objections, and point out gaps.
 
-## 6｜思考の母艦を資料から論点へ移す
+Logical structure is not presentation order. 採算から説明しても競合から説明してもよい。しかし顧客数が利益計算の前提であることは変わらない。
 
-五つの設計に分けると、この考え方を実務に落とし込みやすい。
+Each answer needs a claim, evidence, and a warrant. 主張・根拠・論拠を対応させる。A survey showing customer dissatisfaction may be evidence of a problem, but it does not establish demand by itself. Willingness to pay and available alternatives matter when connecting the evidence to the claim.
 
-- 論理設計（Logic design）：decompose the central question and clarify relationships between propositions.
-- 論証設計（Argument design）：主張・根拠・論拠を吟味し、反証も考える。
-- 検証設計（Validation design）：decide what evidence is needed and what counts as a satisfactory answer.
-- 説得設計（Persuasion design）：成立した論証を、受け手に合った順序で伝える。
-- 視覚化設計（Visualization design）：choose diagrams and other visuals that reflect the logic and help communicate it.
+論証を物語の順番に合わせて作るのではなく、成立した論証をどう伝えるかを後から考える。Dependencies that cross branches of the issue tree should also be recorded.
 
-Changing the structure of a document does not automatically require rebuilding the argument. 資料は、蓄積された論点と論証を目的に合わせて編集した成果物として扱う。
+## 6｜ドミノを倒さずに、一緒に並べる仕組み
 
-However, modularization also has a cost. For a small task, a simple issue list may be enough. A fundamental change in the central question or the definition of the market may require a broader redesign. その場合も、使える検討は引き継ぐ。The aim is better decisions, not preserving a structure for its own sake.
+A module is a unit designed so that it can be handled somewhat independently, with clear connections to other units. 論点をそのような単位にするのが、思考のモジュール化である。
 
-これはAIとの対話から生まれた運用仮説であり、効果を実測したものではない。We could test it by tracking repeated research, the reuse of previous evidence, and the time required to settle the key questions.
+各論点に、次の六つを記録する運用を試してみたい。
 
-論点に則って考える。毎回レゴを作り替えない。If a domino needs to move, find out which other pieces are affected.
+- ID and question：何を明らかにするか。
+- Input conditions：前提、依存する論点。
+- Investigation：仮説、主張、根拠、論拠、反証。
+- Status：確認済み、未検証、保留、棄却。
+- Output conditions：結論、確度、適用範囲、他の論点との接続。
+- Change history：何を、なぜ変更したか。
 
-The goal is not simply to save the result of our thinking. It is to make sure that the next round of thinking can start where the last one ended.
+When B changes, check the issues that depend on B. Even if its conclusion stays the same, a change in confidence or scope may matter. 影響のないAはそのまま残し、保留や棄却の理由も保存する。
+
+Humans decide the questions, boundaries, connections, and final acceptance. AI can investigate each issue, develop arguments, suggest counterarguments, and identify the impact of a change. 構造自体に問題があれば、黙って作り直すのではなく、理由と変更案を提示する。
+
+五つの設計に対応させると、論理設計（logic design）は問いと命題の関係、論証設計（argument design）は主張・根拠・論拠、検証設計（validation design）は調査方法と判定基準を扱う。Persuasion design concerns presentation order and expression; visualization design concerns how diagrams communicate the relationships and explanation. 資料は蓄積した検討から切り出せばよい。
+
+But we don't need a six-field management sheet just to decide what to eat for lunch. 管理にも費用がかかる。A change in the central question or market definition may require a full redesign. And unlike dominoes, real arguments can have multiple supporting pieces of evidence or shared assumptions.
+
+この運用の効果はまだ検証していない。We could compare the amount of repeated research, the proportion of evidence reused, and the time required to settle key questions.
+
+At first, I thought the problem was that AI kept rebuilding everything. Now I wonder whether part of the problem was that we had never defined the units in which our thinking should be preserved.
+
+きれいで完璧な資料を毎回受け取るより、前回並べたドミノを生かしたい。Design the work for collaboration before dividing it up.
+
+Then the next round of thinking can start where the last one ended.
