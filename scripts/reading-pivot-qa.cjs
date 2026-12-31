@@ -127,10 +127,8 @@ async function waitForReader(page) {
   assertRailOwnsPivot(initial, 'initial');
   assert.equal(initial.backgroundColor, 'rgba(0, 0, 0, 0)', 'Pivot itself should stay transparent');
   assert.equal(initial.boxShadow, 'none', 'Pivot should not use a shadow line');
-  assert.equal(initial.markerWidth, '3px', 'Pivot bookmark should be 3px wide');
-  assert.equal(initial.markerHeight, '24px', 'Pivot bookmark should be 24px tall');
-  assert.equal(initial.markerPointerEvents, 'none', 'Pivot bookmark must not intercept pointer input');
-  assert.match(initial.zoneBackground, /linear-gradient/, 'Reading Lens should be a continuous gradient');
+  // 余白テーマ: 現在段落は帯や印で示さず、色は読者が引いた線だけに使う。
+  assert.equal(initial.zoneBackground, 'none', 'body text must not have a tinted background');
 
   const directButtons = page.locator(`${CONTROL} [data-reading-mode-intent]`);
   assert.equal(await directButtons.count(), 3, 'JA / EN / ES should all be visible as direct choices');
