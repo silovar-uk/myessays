@@ -69,7 +69,6 @@
   const wide = window.matchMedia(WIDE_QUERY);
   let essayId = '';
   let openLocator = '';
-  let excerptTimer = 0;
 
   const versions = () => window.MyEssaysReaderVersions;
   const locators = () => window.MyEssaysReadingLocators;
@@ -343,27 +342,12 @@
     node.setAttribute('aria-label', `この記事に残したもの。線${marks}、書き込み${notes}`);
   }
 
-  /* 一覧に出す「止まっている一文」 */
-
-  function rememberExcerpt(event) {
-    const { essayId: id, locator } = event.detail || {};
-    window.clearTimeout(excerptTimer);
-    if (!id || !locator) return;
-    excerptTimer = window.setTimeout(() => {
-      const text = clean(locators()?.canonicalText?.(locator, id));
-      if (!text || id !== currentId()) return;
-      const sentence = (text.match(/^.*?[。？！?!]/) || [text])[0].slice(0, 90);
-      window.MyEssaysReadingState?.merge?.(id, { lastExcerpt: sentence, lastExcerptLocator: locator });
-    }, 900);
-  }
-
   window.MyEssaysMargin = Object.freeze({ entries: read, mount, toggle, openSummary });
 
   // locator の付け直し直後に同期で差し込む。言語切替後の目線復元より先に高さを確定させる。
   document.addEventListener('myessays:semantic-locators-ready', mount);
   document.addEventListener('myessays:reader-ready', mount);
   document.addEventListener('myessays:reader-mode-shell-ready', syncSummary);
-  document.addEventListener('myessays:reading-location-changed', rememberExcerpt);
   wide.addEventListener('change', mount);
   window.addEventListener('resize', layoutWide);
   window.addEventListener('hashchange', () => {
