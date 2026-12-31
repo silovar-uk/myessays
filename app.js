@@ -602,12 +602,12 @@ function renderLibrary() {
 
   const featuredHtml = featured.length ? `
     <section class="library-section">
-      <div class="section-heading"><strong>Latest</strong><span>新着・最近改訂した論考</span></div>
+      <div class="section-heading"><strong>新着</strong><span>最近追加・改訂した記事</span></div>
       <div class="featured-grid">${featured.map(renderFeaturedCard).join('')}</div>
     </section>` : '';
   const archiveHtml = archive.length ? `
     <section class="library-section archive-section">
-      <div class="section-heading"><strong>Archive</strong><span>${archive.length} essays</span></div>
+      <div class="section-heading"><strong>これまでの記事</strong><span>${archive.length} essays</span></div>
       <div class="archive-list">${archive.slice(0, visibleArchiveCount).map(renderArchiveRow).join('')}</div>${archive.length > visibleArchiveCount ? '<div class="archive-more"><button type="button" class="archive-more-button" data-load-more>さらに12件を見る</button></div>' : ''}
     </section>` : '';
 

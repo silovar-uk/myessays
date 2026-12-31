@@ -36,8 +36,8 @@ test('Latest front-page cards reserve room for a recently revised article', () =
   const html = read('index.html');
   assert.match(app, /\.filter\(e => e\.updated && e\.created && String\(e\.updated\) > String\(e\.created\)\)/);
   assert.match(app, /if \(revised\[0\] && String\(revised\[0\]\.updated\) >= newestThreshold\) addUnique\(revised\[0\]\)/);
-  assert.match(app, /新着・最近改訂した論考/);
-  assert.match(html, /app\.js\?v=20261126-article-share-1/);
+  assert.match(app, /最近追加・改訂した記事/);
+  assert.match(html, /app\.js\?v=20261231-1/);
 });
 
 test('Revised essays return to Archive after newer articles arrive', () => {
