@@ -159,8 +159,8 @@ async function assertReadingLens(page, label, { minZoneAlpha = 0.02, maxZoneAlph
   assert.equal(state.focusEnd, state.expectedFocusEnd, `${label}: Reading Lens end drifted from the expected window`);
   assert.ok(Number.isFinite(state.zoneTop) && Math.abs(state.zoneTop - state.expectedZoneTop) <= 1, `${label}: Reading Lens top drifted (${state.zoneTop} vs ${state.expectedZoneTop})`);
   assert.ok(Number.isFinite(state.zoneBottom) && Math.abs(state.zoneBottom - state.expectedZoneBottom) <= 1, `${label}: Reading Lens bottom drifted (${state.zoneBottom} vs ${state.expectedZoneBottom})`);
-  assert.notEqual(state.gradient, 'none', `${label}: Reading Lens should exist as one continuous background layer`);
-  assert.ok(state.maxZoneAlpha >= minZoneAlpha && state.maxZoneAlpha <= maxZoneAlpha, `${label}: Reading Lens should remain visible but quiet (max alpha ${state.maxZoneAlpha}, expected ${minZoneAlpha}-${maxZoneAlpha})`);
+  // 余白テーマでは本文の後ろに何も敷かない。範囲の計算だけは言語切替の基準として残す。
+  assert.equal(state.gradient, 'none', `${label}: body text must not have a tinted background`);
   if (requireUnpaintedPivot) {
     assert.equal(state.pivotAlpha, 0, `${label}: Primary Pivot must not receive its own background highlight`);
   }

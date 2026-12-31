@@ -1,0 +1,293 @@
+/* 余白テーマ: 白い紙、黒い本文、青い書き込み、黄色い線。
+   既存CSSを書き換えず最後に読み込む。このファイルを外せば以前の見た目に戻る。 */
+
+:root {
+  --paper: #ffffff;
+  --paper-2: #f1f3f7;
+  --ink: #1d1f24;
+  --muted: #50545e;
+  --line: #d3d6dc;
+  --accent: #2446ad;
+  --accent-soft: #eaf0ff;
+  --card: #ffffff;
+  --shadow: none;
+  --raise: #ffffff;
+  --mark: #ffe45c;
+  --hand: "Klee One", "Klee", "Hiragino Sans", "Yu Gothic UI", sans-serif;
+  --body: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", "Yu Gothic", system-ui, sans-serif;
+}
+
+body { background: var(--paper); }
+
+/* ---------- 一覧 ---------- */
+
+.site-header,
+.site-header.is-library-view,
+.site-header:not(.is-library-view) {
+  border-bottom-color: var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  backdrop-filter: none;
+}
+.site-header .brand { font-family: var(--body); font-size: 17px; letter-spacing: 0; }
+.site-header.is-library-view .brand-note,
+.library-shell .eyebrow,
+.library-shell .hero-copy { display: none; }
+.site-header.is-library-view .ghost-button,
+.site-header .bookshelf-trigger {
+  border-color: var(--line);
+  background: transparent;
+  color: var(--ink);
+}
+.site-header.is-library-view .ghost-button:hover,
+.site-header .bookshelf-trigger:hover { background: var(--paper-2); color: var(--ink); }
+
+.library-shell { width: min(1040px, calc(100% - 40px)); padding-top: 24px; }
+.hero { margin-bottom: 16px; }
+.hero h1 { font: 700 clamp(20px, 2.4vw, 26px)/1.4 var(--body); letter-spacing: 0; }
+
+.library-desk { display: grid; gap: 28px; margin-bottom: 24px; }
+.library-desk[hidden] { display: none; }
+.library-desk a { color: var(--ink); text-decoration: none; }
+.library-desk a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.desk-resume { display: flex; flex-direction: column; gap: 12px; padding: 22px 24px 24px; background: var(--accent-soft); }
+.desk-resume__label { font-size: 15px; font-weight: 700; }
+.desk-resume__quote { font-size: clamp(21px, 2.6vw, 28px); line-height: 1.75; line-break: strict; }
+.desk-resume__quote mark { background: var(--mark); color: inherit; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.desk-resume__title { font-size: 14px; line-height: 1.7; }
+.desk-note { color: var(--accent); font: 600 16px/1.7 var(--hand); }
+.desk-kept h2 { margin: 0 0 2px; font-size: 19px; }
+.desk-kept__row { display: grid; grid-template-columns: minmax(0, 1fr) 36px; gap: 4px 12px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.desk-kept__row strong { font-size: 17px; line-height: 1.55; word-break: auto-phrase; line-break: strict; }
+.desk-kept__value { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--mark); font-size: 16px; font-weight: 700; }
+.desk-kept__row .desk-note { grid-column: 1; }
+
+.reading-launcher { padding: 0; border: 0; background: transparent; }
+.discovery-search,
+.discovery-search.is-open { border-color: #7d828d; border-radius: 6px; background: var(--paper); box-shadow: none; }
+.discovery-search:not(.is-open) .discovery-search-trigger { color: var(--muted); font-size: 16px; }
+.discovery-search.is-open .inline-search-input { font-size: 16px; }
+.discovery-button { min-height: 48px; border-radius: 6px; font-size: 15px; font-weight: 700; }
+.discovery-button-icon { display: none; }
+.discovery-button-primary,
+.discovery-button-primary:hover:not(:disabled) { border-color: var(--accent); background: var(--accent); color: #ffffff; }
+.discovery-count { font-size: 12px; }
+.library-count,
+.library-toolbar .compact-button,
+.library-toolbar .quiet-button { font-size: 14px; }
+.reading-status-tab { min-height: 44px; font-size: 14px !important; }
+.section-heading strong { font: 700 19px/1.4 var(--body); letter-spacing: 0; }
+.section-heading span { font-size: 13px; }
+
+.featured-grid { grid-template-columns: minmax(0, 1fr); gap: 0; border-top: 1px solid var(--line); }
+.featured-card,
+.featured-card:hover { min-height: 0; padding: 16px 0 18px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; transform: none; }
+.featured-card:hover h2,
+.archive-row:hover h2 { color: var(--accent); }
+.featured-card h2,
+.archive-main h2 { font-family: var(--body); letter-spacing: 0; word-break: auto-phrase; line-break: strict; }
+.featured-card h2 { margin: 6px 0; font-size: clamp(18px, 2vw, 21px); line-height: 1.55; }
+.archive-main h2 { font-size: 17px; line-height: 1.55; }
+.featured-meta,
+.archive-date,
+.archive-type { font-size: 13px; }
+.featured-abstract { color: var(--muted); font-size: 14.5px; line-height: 1.8; -webkit-line-clamp: 2; }
+.featured-footer { margin-top: 8px; }
+.featured-read-cue { display: none; }
+.mini-tags span { color: var(--muted); font-size: 12.5px; }
+
+/* ---------- 読む: 画面上の帯は1段だけ ---------- */
+
+body.reader-v2-open .site-header { display: none; }
+.reader-shell { padding-top: 0; }
+.reader-mode-shell { margin-bottom: 28px; border-bottom-color: var(--line); background: var(--paper); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.reader-mode-shell__inner { display: flex; align-items: center; min-height: 48px; }
+.reader-mode-shell__context { flex: 1 1 0; width: auto; min-width: 0; min-height: 48px; padding: 0 8px 0 0; order: 1; }
+.margin-summary { order: 2; }
+.reader-mode-shell__modes { flex: none; display: flex; order: 3; border: 0; }
+.reader-rsvp-launch { order: 4; }
+.reader-mode-shell__section { font: 500 14px/1.4 var(--body); }
+.reader-mode-shell__percent { display: none; }
+.reader-mode-shell__mode { min-width: 44px; min-height: 48px; padding: 0 8px; border: 0; font: 700 14px/1 var(--body); }
+.reader-mode-shell__mode:disabled { display: none; }
+.reader-mode-shell__mode.is-active { background: transparent; box-shadow: inset 0 -3px 0 var(--accent); }
+.reader-mode-shell__mode:hover:not(:disabled) { background: var(--paper-2); }
+.reader-mode-shell__mode[data-reading-mode-intent="en-mix"],
+.reader-mode-shell__mode[data-reading-mode-intent="es-mix"] { font-size: 0; }
+.reader-mode-shell__mode[data-reading-mode-intent="en-mix"]::after { content: "EN"; font-size: 14px; }
+.reader-mode-shell__mode[data-reading-mode-intent="es-mix"]::after { content: "ES"; font-size: 14px; }
+.margin-summary { flex: none; min-height: 48px; padding: 0 8px; border: 0; background: transparent; color: var(--accent); font: 700 13px/1 var(--body); white-space: nowrap; }
+.margin-summary[hidden] { display: none; }
+
+/* 文字の後ろには何も敷かない。色が付くのは自分で引いた線だけ。 */
+.reader-content.has-reading-focus-zone { background-image: none; }
+.reader-content > p.reader-locator-block[data-reading-locator].is-reading-pivot::after { content: none; }
+.reader-locator-block::before { content: none !important; }
+
+.reader-content h1,
+.reader-content h2,
+.reader-content h3,
+.reader-content h4 { font-family: var(--body); letter-spacing: 0; }
+.reader-content h1 { max-width: none; font-size: clamp(28px, 3.4vw, 40px); line-height: 1.42; }
+.reader-content h2 { margin-top: 2.6em; font-size: clamp(22px, 2vw, 25px); line-height: 1.5; }
+.reader-content h2.reader-v2-subtitle { margin-top: 0; }
+.reader-content h3 { font-size: 18px; line-height: 1.6; }
+.reader-content p,
+.reader-content li,
+.reader-content blockquote p { color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.95; }
+/* 本文は文節で折らない。行の長さがそろわず、目が次の行頭を探すことになるため。 */
+.reader-content p,
+.reader-content li,
+.reader-content blockquote { word-break: normal; overflow-wrap: anywhere; text-wrap: wrap; }
+.reader-content :is(.reference-block, .notes-block),
+.reader-content :is(.reference-block, .notes-block) li { font-size: 14px; line-height: 1.75; }
+.reader-content blockquote { border-left: 0; border-radius: 0; background: var(--paper-2); }
+.reader-content .essay-figure figcaption { font-size: 13px; }
+.reader-content .essay-table { font-size: 14px; }
+.reader-v2-intro-meta { font-size: 14px; }
+
+/* ---------- 余白 ---------- */
+
+.reader-content > .margin-tool { position: relative; z-index: 2; height: 0; }
+.margin-pen { position: absolute; top: -5px; right: 0; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: #7a7f8a; }
+.margin-pen:hover,
+.margin-pen.has-entry,
+.margin-pen[aria-expanded="true"] { color: var(--accent); }
+.margin-pen:focus-visible,
+.margin-panel :focus-visible,
+.margin-summary:focus-visible,
+.margin-dialog :focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.reader-content > :is(p, ul, ol, blockquote).reader-locator-block { padding-right: 44px; }
+
+::highlight(margin-mark) { background-color: #ffe45c; color: #1d1f24; }
+.reader-content .is-margin-marked { background: var(--mark); }
+
+.margin-note { margin: -.9em 44px 1.4em 0; color: var(--accent); font: 600 16.5px/1.7 var(--hand); line-break: strict; white-space: pre-wrap; overflow-wrap: anywhere; }
+.margin-panel { display: grid; gap: 12px; margin: -.6em 0 1.6em; padding: 16px; background: var(--accent-soft); }
+.margin-counterpart { font-size: 13px; }
+.margin-counterpart__text { margin-top: 4px; font-size: 15.5px; line-height: 1.75; white-space: pre-wrap; overflow-wrap: anywhere; }
+.margin-field { display: grid; gap: 6px; font-size: 13px; font-weight: 700; }
+.margin-input { box-sizing: border-box; width: 100%; min-height: 62px; padding: 8px 10px; border: 1px solid #6c7fb5; border-radius: 4px; background: #ffffff; color: var(--accent); font: 600 16px/1.7 var(--hand); resize: none; }
+.margin-status:empty { display: none; }
+.margin-status { font-size: 13px; }
+.margin-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.margin-actions button { min-height: 46px; border: 1px solid var(--ink); border-radius: 4px; background: #ffffff; color: var(--ink); font-size: 15px; font-weight: 700; }
+.margin-actions .margin-mark[aria-pressed="true"] { background: var(--mark); }
+
+.margin-dialog { width: min(560px, 100%); max-width: 100%; max-height: 80dvh; padding: 0; border: 0; background: var(--paper); color: var(--ink); }
+.margin-dialog::backdrop { background: rgba(29, 31, 36, .45); }
+.margin-dialog__head { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; padding: 8px 8px 8px 20px; border-bottom: 1px solid var(--line); background: var(--paper); }
+.margin-dialog__head h2 { margin: 0; font-size: 17px; }
+.margin-dialog__close { min-height: 44px; padding: 0 12px; border: 0; background: transparent; font-size: 15px; font-weight: 700; }
+.margin-dialog__item { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; width: 100%; padding: 14px 20px; border: 0; border-bottom: 1px solid var(--line); background: transparent; color: inherit; text-align: left; }
+.margin-dialog__quote { font-size: 15.5px; line-height: 1.75; }
+.margin-dialog__quote.is-marked { background: var(--mark); box-decoration-break: clone; -webkit-box-decoration-break: clone; display: inline; }
+.margin-dialog__note { color: var(--accent); font: 600 16px/1.7 var(--hand); white-space: pre-wrap; }
+
+@media (max-width: 820px) {
+  .margin-dialog { width: 100%; margin: auto 0 0; }
+  .margin-panel { margin-inline: -12px; }
+  body.reader-v2-open .reader-shell { width: calc(100% - 40px); }
+  .library-desk .desk-resume { margin-inline: -20px; padding-inline: 20px; }
+  .featured-abstract, .featured-card .mini-tags { display: none; }
+  .discovery-random-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1240px) {
+  body.reader-v2-open .reader-shell { width: min(1240px, calc(100% - 40px)); }
+  body.reader-v2-open .reader-layout { grid-template-columns: 200px minmax(0, 640px) 300px; justify-content: space-between; gap: 0 24px; }
+  body.reader-v2-open .reader-content { max-width: 640px; }
+  .margin-pen { right: -44px; }
+  .reader-content > :is(p, ul, ol, blockquote).reader-locator-block { padding-right: 0; }
+  .margin-aside { position: absolute; left: calc(100% + 52px); width: 276px; }
+  .margin-aside.is-open { z-index: 5; }
+  .margin-aside .margin-note { margin: 0; padding-top: 5px; }
+  .margin-aside .margin-panel { margin: 0; }
+}
+
+/* ---------- 旧テーマの色を引き継がない ---------- */
+
+body.reader-v2-open .reader-v2-header { background: var(--paper); border-bottom-color: var(--line); }
+.site-header.is-library-view .bookshelf-trigger,
+.site-header.is-library-view .bookshelf-trigger:hover,
+.site-header.is-library-view .bookshelf-trigger:focus-visible,
+.site-header.is-library-view .bookshelf-trigger[aria-expanded="true"] { border-color: var(--line); color: var(--ink); }
+.note-panel { background: var(--paper); }
+.note-panel:not(.is-open) { box-shadow: none; }
+
+/* 一覧の状態は行全体のグラデーションではなく、既存の文字とタブで伝える。 */
+.library-shell .essay-grid .featured-card,
+.library-shell .essay-grid .featured-card:hover,
+.library-shell .essay-grid .archive-row,
+.library-shell .essay-grid .archive-row:hover { background: transparent; box-shadow: none; }
+.library-shell .essay-grid :is(.featured-card, .archive-row)::before,
+.library-shell .essay-grid :is(.featured-card, .archive-row)::after { content: none; }
+
+/* 言語を切り替えた直後に、対応する段落を青で一度だけ示す。 */
+.reader-content.has-language-alternate .reader-locator-block.is-language-switch-target,
+.reader-content.has-language-alternate .reader-locator-block.is-language-switch-target.is-reading-pivot { background-color: transparent; box-shadow: none; animation: margin-switch-target 1.4s ease-out both; }
+.reader-content.has-language-alternate .reader-locator-block.is-language-switch-target::after,
+.reader-content.has-language-alternate .reader-locator-block.is-language-switch-target.is-reading-pivot::after { content: none; }
+@keyframes margin-switch-target {
+  0%, 35% { background-color: var(--accent-soft); }
+  100% { background-color: transparent; }
+}
+
+.reader-content { --reading-link-color: var(--accent); }
+.reader-content .reader-locator-block a { text-decoration-color: #9fb0dd; }
+.reader-content .reader-related-tag { color: var(--muted); }
+
+/* ---------- 読ませる文字は12.5px以上 ---------- */
+
+.bookshelf-trigger-label,
+.search-shortcut,
+.series-library-count,
+.reading-version-badge,
+.reader-rsvp-launch,
+.reader-rsvp-intro__time,
+.reader-visualize-button,
+.reader-sequel-button,
+.reader-next-step :is(.reader-next-step-kicker, .reader-next-step-label, small),
+.reader-expand-label,
+.reader-related-kicker,
+.reader-related-note,
+.reader-related-number,
+.reader-related-meta,
+.reader-related-tag,
+.reader-library-return,
+.note-panel :is(.note-kicker, .note-local, .note-status, .note-action),
+.reader-v2-article-info :is(summary, dt, dd, button),
+.reader-v2-article-info .reader-v2-info-tags span,
+.library-shell .library-note-mark { font-size: 13px !important; letter-spacing: 0; }
+.reader-v2-map-head span,
+.reader-v2-map-summary small { font-size: 12.5px; letter-spacing: 0; }
+.reader-v2-map-head strong { font-family: var(--body); font-size: 14px; }
+.reader-v2-map-head span { display: none; }
+.reader-v2-map-number,
+.reader-v2-map-summary span { font-size: 12.5px; }
+.reader-v2-map-label { font-size: 13px; line-height: 1.55; }
+.reader-related-item h3,
+.reader-related-item strong { font-family: var(--body); }
+.library-shell .essay-grid .reading-memo-preview { margin-top: 6px; color: var(--accent); font: 600 15px/1.6 var(--hand) !important; letter-spacing: 0; }
+/* 行の背景色をやめた分、読んだ記事は言葉で示す。未読は何も付けない。 */
+.featured-card.reading-opened .featured-meta span:first-child::after,
+.archive-row.reading-opened .archive-type::after { content: "　読みかけ"; color: var(--accent); }
+.featured-card.reading-completed .featured-meta span:first-child::after,
+.archive-row.reading-completed .archive-type::after { content: "　読了"; color: var(--accent); }
+.featured-meta .reading-version-badge::after { content: none !important; }
+.reading-completion-zone::before { border-color: var(--line); background: transparent; box-shadow: none; }
+
+@media (min-width: 821px) {
+  .reader-v2-header .back-button,
+  .reader-v2-header .reader-mode-button { font-size: 13px; }
+}
+@media (max-width: 820px) {
+  .reader-v2-map:not(.is-open),
+  .argument-structure-sheet:not(.is-open) { box-shadow: none; }
+}
+.featured-card:hover:not(:focus-visible) { outline: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reader-content.has-language-alternate .reader-locator-block.is-language-switch-target,
+  .reader-content.has-language-alternate .reader-locator-block.is-language-switch-target.is-reading-pivot { animation: none; }
+}

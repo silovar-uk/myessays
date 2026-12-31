@@ -5,6 +5,7 @@
   const REFLECTION_ENTRY_PREFIX = 'myessays:reader-reflections:v1:';
   const REFLECTION_DRAFT_PREFIX = 'myessays:reader-reflections:draft:v1:';
   const READING_PREFIX = 'myessays:reading-state:';
+  const MARGIN_PREFIX = 'myessays:margin:v1:';
   const FILTERS = ['all', 'unread', 'opened', 'completed', 'resonance', 'memo'];
   let activeFilter = 'all';
   let librarySyncQueued = false;
@@ -63,6 +64,17 @@
     }
   }
 
+  function marginNoteFor(id) {
+    try {
+      const value = JSON.parse(safeGet(`${MARGIN_PREFIX}${id}`) || '{}');
+      return Object.values(value || {})
+        .filter(entry => String(entry?.note || '').trim())
+        .sort((a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')))[0]?.note?.trim() || '';
+    } catch {
+      return '';
+    }
+  }
+
   function memoInfo(id) {
     const draft = reflectionDraftFor(id);
     if (draft) return { text: draft, source: 'after-reading-draft' };
@@ -72,6 +84,9 @@
 
     const legacy = legacyNoteFor(id);
     if (legacy) return { text: legacy, source: 'legacy-note' };
+
+    const margin = marginNoteFor(id);
+    if (margin) return { text: margin, source: 'margin' };
 
     return { text: '', source: '' };
   }

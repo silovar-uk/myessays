@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4f1ea">
+  <meta name="theme-color" content="#ffffff">
   <meta name="aozora-proxy-endpoint" content="https://aozora-fetch.silovar-uk.workers.dev/v1/fetch">
   <title>My Essays</title>
   <meta name="description" content="論文・エッセイ・レビューの個人アーカイブ。">
@@ -46,6 +46,9 @@
   <link rel="stylesheet" href="reader-return-navigation.css?v=20260913-1">
   <link rel="stylesheet" href="reader-rsvp.css?v=20261024-discovery-2">
   <link rel="stylesheet" href="aozora-books.css?v=20260928-1">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Klee+One:wght@600&amp;display=swap">
+  <link rel="stylesheet" href="margin-theme.css?v=20261231-1">
 </head>
 <body>
   <header class="site-header">
@@ -70,6 +73,8 @@
         <h1>考えたことを、消えない形にする。</h1>
         <p class="hero-copy">論文・エッセイ・レビューをためて、必要なときに探し出す個人アーカイブ。</p>
       </div>
+
+      <section id="libraryDesk" class="library-desk" aria-label="読みかけと残った記事" hidden></section>
 
       <section class="reading-launcher" aria-label="読むものを探す">
         <div class="reading-launcher-search">
@@ -245,7 +250,7 @@
   <script src="selection-note-bridge.js?v=20260813-1353" defer></script>
   <script src="selection-tools.js?v=20261011-ux1" defer></script>
   <script src="ui-enhancements.js?v=20260910-2" defer></script>
-  <script src="reading-state-ui.js?v=20260921-1" defer></script>
+  <script src="reading-state-ui.js?v=20261231-1" defer></script>
   <script src="reader-language-instant.js?v=20261004-1" defer></script>
   <script src="reading-locators.js?v=20261004-3" defer></script>
   <script src="reader-versions.js?v=20260927-1" defer></script>
@@ -261,5 +266,7 @@
   <script src="reader-mode-shell.js?v=20261004-1" defer></script>
   <script src="reader-return-navigation.js?v=20260913-1" defer></script>
   <script src="reader-rsvp.js?v=20261024-discovery-2" defer></script>
+  <script src="reader-margin.js?v=20261231-1" defer></script>
+  <script src="library-desk.js?v=20261231-1" defer></script>
 </body>
 </html>
