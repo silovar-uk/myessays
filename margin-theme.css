@@ -67,6 +67,9 @@ body { background: var(--paper); }
 .library-count,
 .library-toolbar .compact-button,
 .library-toolbar .quiet-button { font-size: 14px; }
+/* スマホ用の短い「クリア」が本来の文字と二重に出て、件数に重なっていた。 */
+.library-toolbar .quiet-button::after { content: none; }
+.library-toolbar .library-count { min-width: 0; white-space: nowrap; }
 .reading-status-tab { min-height: 44px; font-size: 14px !important; }
 .section-heading strong { font: 700 19px/1.4 var(--body); letter-spacing: 0; }
 .section-heading span { font-size: 13px; }
