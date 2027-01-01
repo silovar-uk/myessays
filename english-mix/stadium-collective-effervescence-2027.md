@@ -30,14 +30,14 @@ In 1912, French sociologist エミール・デュルケーム（Émile Durkheim�
 
 This is not just about loud happiness. 追悼式の悲しみ、抗議の怒り、静かな祈りも、強い共有感情なら該当しうる。Collective effervescence is broader than collective excitement. デュルケームは当時のオーストラリア先住民についての民族誌に依拠した。We should not treat that historical theory as a complete explanation of every modern crowd. [宗教社会学事典の解説](https://doi.org/10.4135/9781529714401.n93)
 
-Sociologist ランドール・コリンズ（Randall Collins） brought this idea into everyday interactions. 相互行為儀礼論では、four ingredients が重要になる。[コリンズの理論](https://doi.org/10.1093/acprof:oso/9780199659180.003.0020)／[四条件の解説](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/55E3B59DEDCA567062F3B59F7DD0AA00/9781009282697c1_18-52.pdf/the-theory-of-micro-sociology.pdf)
+Sociologist ランドール・コリンズ（Randall Collins） brought this idea into everyday interactions. His theory of interaction rituals has four key ingredients.[コリンズの理論](https://doi.org/10.1093/acprof:oso/9780199659180.003.0020)／[四条件の解説](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/55E3B59DEDCA567062F3B59F7DD0AA00/9781009282697c1_18-52.pdf/the-theory-of-micro-sociology.pdf)
 
 - Physical co-presence: people can see, hear and respond to one another.
 - A sense of who is taking part: 参加する人の範囲が分かる。
 - Mutual focus: 同じ出来事に注意を向け、互いにもそれが伝わる。
 - Shared mood: 感情や雰囲気を共有する。
 
-At a stadium, the pieces are everywhere: seats, shirts, players, the ball, and chants. 満員電車に欠けているのは、shared meaning and mutual attention なのだろう。It is hard to imagine an entire train singing together in celebration of reaching the next station.
+At a stadium, the pieces are everywhere: seats, shirts, players, the ball, and chants. 満員電車に欠けているのは、意味と注意の共有なのだろう。It is hard to imagine an entire train singing together in celebration of reaching the next station.
 
 ## 3. 破――Does synchrony follow attachment, or create it?
 
@@ -47,7 +47,7 @@ In 2009, スコット・ウィルタームース（Scott Wiltermuth） and チ�
 
 A 2022 meta-analysis by ピサロ（José J. Pizarro） and colleagues combined 50 studies (reported total sample size: 182,738). 集合的沸騰は帰属意識、集団の効力感、社会的なつながりと関連していた。For demonstrations, the pooled correlation was 0.52 for group identity and 0.37 for collective efficacy. ただし観察研究を多く含む。Correlation does not establish a one-way causal relationship. [2022年の統合分析](https://doi.org/10.3389/fpsyg.2022.974683)
 
-My original idea was not wrong: you get excited because you love the team. ただし、sharing excitement may also deepen attachment. 愛着は熱狂の燃料であると同時に、残り火でもあるのかもしれない。
+My original idea was not wrong: you get excited because you love the team. But sharing excitement may also deepen attachment. 愛着は熱狂の燃料であると同時に、残り火でもあるのかもしれない。
 
 ## 4. 破――Same game, different heart-rate patterns
 
@@ -66,14 +66,14 @@ A 2014 sport-management study by ヒース・マクドナルド（Heath McDonald
 Here is my hypothesis. A sports club should not only market excitement in advance; it can create conditions for people to share feelings at the venue. 大音量の演出より、初心者でも参加しやすい拍手や自発的な反応を尊重する。Watching quietly should remain an option. I would test three things.
 
 - Easy entry: can first-time visitors understand when and how to participate without pressure?
-- Shared emotion: 同じ試合結果でも、stronger perceived unity は満足度と関連するか。
+- Shared emotion: 同じ試合結果でも、does a stronger sense of unity predict greater satisfaction?
 - What lasts: 一体感が1週間後の帰属意識や、実際の再来場と結びつくか。
 
 A study could link voluntary responses from before kickoff, immediately afterward and one week later, plus actual attendance records with consent. 初回・常連、同行者、席、試合展開、勝敗、元の愛着を考慮する。Ask about exclusion and discomfort, not just excitement. 歓声の音量だけを測れば、声を出す人ばかりを評価してしまう。
 
 ## 6. 離――Crowds can help, and crowds can hurt
 
-When we hear 'crowd psychology,' we often imagine people losing control. しかしジョン・ドゥルーリー（John Drury）の2020年の研究レビューは、shared social identity can support mutual help within crowds.群衆は単に無秩序になるのではない。What they share matters. [群衆心理学の研究レビュー](https://doi.org/10.1016/j.copsyc.2020.02.005)
+When we hear 'crowd psychology,' we often imagine people losing control. But a 2020 review by ジョン・ドゥルーリー（John Drury） discusses how shared social identity can support mutual help within crowds. 群衆は単に無秩序になるのではない。What they share matters. [群衆心理学の研究レビュー](https://doi.org/10.1016/j.copsyc.2020.02.005)
 
 But a 2012 experiment by ウィルタームース found that synchrony can also increase harmful obedience to a leader. Cooperation within a group does not automatically mean care for outsiders. スポーツでも、相手への侮辱を仲間の証にすれば、belonging can become exclusion. [同調と有害な服従の実験](https://doi.org/10.1080/15534510.2012.658653)
 
