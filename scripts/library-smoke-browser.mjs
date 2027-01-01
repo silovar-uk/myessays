@@ -40,7 +40,7 @@ async function testViewport(contextOptions, label) {
   assert.equal(consistency.newestCatalogPath, consistency.newestIndexedPath, label + ': newest essay missing');
   const archiveCount = await page.locator('.archive-row').count();
   assert.ok(archiveCount > 0 && archiveCount <= 12, label + ': only first 12 archive articles');
-  assert.ok(await page.locator('.featured-read-cue').count() > 0, label + ': read action visible');
+  assert.equal(await page.locator('.featured-card.is-lead').count(), 1, label + ': exactly one lead article');
   const more = page.locator('[data-load-more]');
   if (await more.count()) {
     await more.click();

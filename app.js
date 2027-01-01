@@ -58,7 +58,7 @@ async function getFullEssay(record) {
     const full = normalizeEssay(record.path, await response.text());
     if (full.id !== record.id) throw new Error('記事IDがカタログと一致しません');
     const index = state.essays.findIndex(e => e.id === record.id);
-    if (index >= 0) state.essays[index] = full;
+    if (index >= 0) state.essays[index] = { ...full, versions: record.versions };
     return full;
   })();
   essayRequests.set(record.id, task);
@@ -298,6 +298,11 @@ function renderLibrarySkeleton(count = 4) {
     </section>`;
 }
 
+// index.html に書き込んだ新着があれば、全件が届くまでそのまま読めるようにする。
+function showLibraryPlaceholder() {
+  if (!els.essayGrid.querySelector('.latest-section')) els.essayGrid.innerHTML = renderLibrarySkeleton();
+}
+
 function setLibraryStatus(status, { message = '', error = null } = {}) {
   state.libraryStatus = status;
   state.libraryError = error;
@@ -327,6 +332,7 @@ function setLibraryStatus(status, { message = '', error = null } = {}) {
     return;
   }
 
+  document.documentElement.classList.remove('boot-direct');
   els.libraryLoadState.hidden = true;
   delete els.libraryLoadState.dataset.state;
 }
@@ -341,10 +347,10 @@ async function loadEssays() {
   setLibraryStatus(LIBRARY_STATUS.LOADING);
   els.resultCount.textContent = '';
   els.essayGrid.hidden = false;
-  els.essayGrid.innerHTML = renderLibrarySkeleton();
+  showLibraryPlaceholder();
   els.emptyState.hidden = true;
   try {
-    const response = await fetch('data/catalog.json', { cache: 'no-store' });
+    const response = await fetch('data/catalog.json', { cache: 'no-cache' });
     if (response.status === 404) {
       // Safe migration path until the first catalog-generation workflow completes.
       console.warn('[MyEssays] Catalog not published yet; using legacy loader.');
@@ -376,7 +382,7 @@ async function loadEssaysLegacy() {
   setLibraryStatus(LIBRARY_STATUS.LOADING);
   els.resultCount.textContent = '';
   els.essayGrid.hidden = false;
-  els.essayGrid.innerHTML = renderLibrarySkeleton();
+  showLibraryPlaceholder();
   els.emptyState.hidden = true;
 
   try {
@@ -480,7 +486,6 @@ function populateFilters() {
 }
 
 function formatDate(d='') { if (!d) return ''; const [y,m,day] = d.split('-'); return `${y}.${m}.${day}`; }
-function tagsHtml(tags=[], limit=5) { return normalizeList(tags).slice(0,limit).map(t=>`<span>#${escapeHtml(t)}</span>`).join(''); }
 
 function filteredEssays() {
   const q = els.searchInput.value.trim().toLowerCase();
@@ -501,33 +506,8 @@ function filteredEssays() {
   return rows;
 }
 
-function latestEssayIds() {
-  const newest = [...state.essays].sort((a, b) =>
-    String(b.created || '').localeCompare(String(a.created || ''))
-      || String(b.updated || '').localeCompare(String(a.updated || ''))
-  );
-
-  // A substantial revision should be discoverable without changing its original creation date.
-  const revised = [...state.essays]
-    .filter(e => e.updated && e.created && String(e.updated) > String(e.created))
-    .sort((a, b) =>
-      String(b.updated).localeCompare(String(a.updated))
-        || String(b.created).localeCompare(String(a.created))
-    );
-
-  const featured = [];
-  const addUnique = essay => {
-    if (essay?.id && !featured.some(item => item.id === essay.id)) featured.push(essay);
-  };
-
-  // Feature revisions only while they remain at least as recent as the fourth newest essay.
-  const newestThreshold = String(newest[3]?.created || newest[newest.length - 1]?.created || '');
-  if (revised[0] && String(revised[0].updated) >= newestThreshold) addUnique(revised[0]);
-  newest.forEach(essay => {
-    if (featured.length < 4) addUnique(essay);
-  });
-  return new Set(featured.slice(0, 4).map(essay => essay.id));
-}
+// 派生版の一覧。library-versions.js が読み込んだ最新の情報で差し替える。
+function essayVersionKeys(essay) { return essay.versions || []; }
 
 function activeFilterCount() {
   return Number(Boolean(els.typeFilter.value)) + Number(Boolean(els.yearFilter.value)) + state.activeTags.size;
@@ -541,33 +521,6 @@ function syncToolbarState() {
   els.filterCount.hidden = count === 0;
   els.filterCount.textContent = count || '';
   els.clearFilters.hidden = !hasSearch && count === 0;
-}
-
-function renderFeaturedCard(e) {
-  return `
-    <article class="featured-card" data-id="${escapeHtml(e.id)}" tabindex="0" role="link" aria-label="${escapeHtml(e.title)}を読む">
-      <div class="featured-meta"><span>${escapeHtml(e.type || 'Essay')}</span><span>${e.updated && e.created && e.updated > e.created ? `改訂 ${formatDate(e.updated)}` : formatDate(e.created)}</span></div>
-      <h2>${escapeHtml(e.title)}</h2>
-      <p class="featured-abstract">${escapeHtml(e.abstract || '')}</p>
-      <div class="featured-footer">
-        <div class="mini-tags">${tagsHtml(e.tags, 5)}</div>
-        <span class="featured-read-cue" aria-hidden="true">読む →</span>
-      </div>
-    </article>`;
-}
-
-function renderArchiveRow(e) {
-  return `
-    <article class="archive-row" data-id="${escapeHtml(e.id)}" tabindex="0" role="link" aria-label="${escapeHtml(e.title)}を読む">
-      <div class="archive-date">${formatDate(e.created)}</div>
-      <div class="archive-main">
-        <h2>${escapeHtml(e.title)}</h2>
-        <div class="mini-tags">${tagsHtml(e.tags, 6)}</div>
-      </div>
-      <div class="archive-side">
-        <span class="archive-type">${escapeHtml(e.type || 'Essay')}</span>
-      </div>
-    </article>`;
 }
 
 function hasLibraryFilters() {
@@ -585,9 +538,15 @@ function renderLibrary() {
     return;
   }
 
-  const rows = filteredEssays();
-  const latestIds = latestEssayIds();
-  const featured = rows.filter(e => latestIds.has(e.id));
+  // 読書状態タブも、表示済みの行ではなく全記事に当てる。
+  const status = window.MyEssaysReadingStatus;
+  const rows = status ? filteredEssays().filter(e => status.matches(e.id)) : filteredEssays();
+  const cards = window.MyEssaysLibraryCards;
+  const sort = els.sortSelect.value;
+  // 特大の新着を出すのは、探していないときだけ。検索・絞り込み・並べ替え中は結果を1つの一覧で見せる。
+  const browsing = !els.searchInput.value.trim() && activeFilterCount() === 0 && !status?.isActive() && sort === 'created-desc';
+  const featured = browsing ? cards.latestEssays(state.essays) : [];
+  const latestIds = new Set(featured.map(e => e.id));
   const archive = rows.filter(e => !latestIds.has(e.id));
   const searchSuffix = els.searchInput.value.trim() && fullTextSearchStatus === 'loading' ? ' · 本文も検索中…' : els.searchInput.value.trim() && fullTextSearchStatus === 'error' ? ' · 本文検索は一時的に利用できません' : '';
   els.resultCount.textContent = rows.length + ' / ' + state.essays.length + ' essays' + searchSuffix;
@@ -600,15 +559,12 @@ function renderLibrary() {
       : 'まだ論考がありません。';
   }
 
-  const featuredHtml = featured.length ? `
-    <section class="library-section">
-      <div class="section-heading"><strong>新着</strong><span>最近追加・改訂した記事</span></div>
-      <div class="featured-grid">${featured.map(renderFeaturedCard).join('')}</div>
-    </section>` : '';
+  const featuredHtml = cards.latestSection(featured, { versionsOf: essayVersionKeys });
+  const dateKey = { 'created-desc': 'created', 'updated-desc': 'updated' }[sort] || null;
   const archiveHtml = archive.length ? `
     <section class="library-section archive-section">
-      <div class="section-heading"><strong>これまでの記事</strong><span>${archive.length} essays</span></div>
-      <div class="archive-list">${archive.slice(0, visibleArchiveCount).map(renderArchiveRow).join('')}</div>${archive.length > visibleArchiveCount ? '<div class="archive-more"><button type="button" class="archive-more-button" data-load-more>さらに12件を見る</button></div>' : ''}
+      <div class="section-heading"><strong>${browsing ? 'これまでの記事' : '該当する記事'}</strong><span>${archive.length} essays</span></div>
+      <div class="archive-list">${cards.archiveRows(archive.slice(0, visibleArchiveCount), { dateKey })}</div>${archive.length > visibleArchiveCount ? '<div class="archive-more"><button type="button" class="archive-more-button" data-load-more>さらに12件を見る</button></div>' : ''}
     </section>` : '';
 
   els.essayGrid.innerHTML = featuredHtml + archiveHtml;
@@ -900,8 +856,7 @@ async function route() {
 
 els.searchToggle.addEventListener('click', () => setSearchOpen(!els.searchControl.classList.contains('is-open')));
 els.filterToggle.addEventListener('click', () => setFilterOpen(els.filterPanel.hidden));
-els.essayGrid.addEventListener('click', e => { if (e.target.closest('[data-load-more]')) { visibleArchiveCount += LIBRARY_PAGE_SIZE; renderLibrary(); return; } const card=e.target.closest('[data-id]'); if(card) openEssay(card.dataset.id); });
-els.essayGrid.addEventListener('keydown', e => { const card=e.target.closest('[data-id]'); if(card && (e.key==='Enter'||e.key===' ')){ e.preventDefault(); openEssay(card.dataset.id); }});
+els.essayGrid.addEventListener('click', e => { if (e.target.closest('[data-load-more]')) { visibleArchiveCount += LIBRARY_PAGE_SIZE; renderLibrary(); return; } });
 els.backButton.addEventListener('click', () => { location.hash = '#/'; });
 els.clearFilters.addEventListener('click', () => {
   els.searchInput.value=''; els.typeFilter.value=''; els.yearFilter.value=''; els.sortSelect.value='created-desc';

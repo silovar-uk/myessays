@@ -60,7 +60,8 @@ test('reader and library use shared current version definitions', () => {
   assert.match(reader, /data\/versions-index\.json/);
   assert.match(library, /data\/versions-index\.json/);
   assert.match(reader, /'es-mix':\s*\{\s*label:\s*'Español Mix',\s*badge:\s*'ES MIX'/);
-  assert.match(library, /'es-mix':\s*\{\s*label:\s*'Español Mix',\s*badge:\s*'ES MIX'/);
+  assert.match(library, /MyEssaysLibraryCards\.VERSION_BADGES/);
+  assert.match(read('library-cards.js'), /'es-mix':\s*\{\s*label:\s*'Español Mix',\s*badge:\s*'ES MIX'/);
   assert.match(reader, /DISPLAY_META_KEYS = \['title', 'subtitle', 'abstract'\]/);
   assert.match(reader, /next\.id = original\.id/);
 });

@@ -43,6 +43,6 @@ jobs:
         run: |
           node scripts/build-library-data.mjs
           node --test tests/data-integrity.test.js tests/library-catalog.test.js
-          git diff --exit-code -- data/catalog.json data/search/
+          git diff --exit-code -- data/catalog.json data/search/ index.html
       - name: Run complete static regression suite
         run: node --test tests/*.test.js

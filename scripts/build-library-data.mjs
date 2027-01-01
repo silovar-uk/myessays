@@ -2,10 +2,13 @@
 // Node.js built-ins only; run after every content change (including manual additions).
 import fs from 'node:fs';
 import path from 'node:path';
+import { createRequire } from 'node:module';
 
 const root = process.cwd();
+const { latestEssays, latestSection } = createRequire(import.meta.url)('../library-cards.js');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const catalogue = JSON.parse(read('data/index.json')).essays;
+const versions = JSON.parse(read('data/versions-index.json'));
 if (!Array.isArray(catalogue) || !catalogue.length) throw new Error('data/index.json has no essays');
 const seenPaths = new Set();
 const seenIds = new Set();
@@ -54,7 +57,7 @@ for (const file of catalogue) {
   seenIds.add(id);
   const tags = list(meta.tags);
   const keywords = list(meta.keywords);
-  const record = { ...meta, tags, keywords, path: file, metrics: metrics(body) };
+  const record = { ...meta, tags, keywords, path: file, metrics: metrics(body), versions: Object.keys(versions.articles?.[id] || {}) };
   records.push(record);
   // Exactly match the old in-browser text normalization, but only load it on search.
   const plain = body.replace(/[#>*_\x60\[\]()]/g, ' ').replace(/https?:\/\/\S+/g, ' ');
@@ -100,13 +103,19 @@ const shardPaths = [...shards.keys()].sort().map(month => {
 });
 fs.writeFileSync(path.join(searchDir, 'manifest.json'), JSON.stringify({ version: 1, count: records.length, shards: shardPaths }, null, 2) + '\n');
 fs.writeFileSync(path.join(root, 'data', 'catalog.json'), JSON.stringify({ version: 1, essays: records }) + '\n');
+
+// 全件カタログを待たずに新着を読めるよう、同じ描画関数で index.html に書き込む。
+const indexPage = read('index.html');
+const latestSlot = /(<!-- latest:start -->)[\s\S]*?(<!-- latest:end -->)/;
+if (!latestSlot.test(indexPage)) throw new Error('index.html has no latest:start / latest:end markers');
+const latestHtml = latestSection(latestEssays(records));
+fs.writeFileSync(path.join(root, 'index.html'), indexPage.replace(latestSlot, (_, start, end) => start + latestHtml + '\n      ' + end));
 console.log('Generated catalog for ' + records.length + ' essays across ' + shardPaths.length + ' opt-in search shards.');
 
 
 // Static preview documents are needed by share crawlers that cannot read hash routes or run JavaScript.
 const shareDir = path.join(root, 'share');
 fs.mkdirSync(shareDir, { recursive: true });
-const versions = JSON.parse(read('data/versions-index.json'));
 const shareFiles = new Set();
 const escapeHtml = value => String(value || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const site = 'https://silovar-uk.github.io/myessays/';

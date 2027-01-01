@@ -31,29 +31,45 @@ test('Density stylesheet cache token is current', () => {
   assert.match(html, /ui-enhancements\.css\?v=20261030-lazy-catalog-1/);
 });
 
-test('Latest front-page cards reserve room for a recently revised article', () => {
-  const app = read('app.js');
-  const html = read('index.html');
-  assert.match(app, /\.filter\(e => e\.updated && e\.created && String\(e\.updated\) > String\(e\.created\)\)/);
-  assert.match(app, /if \(revised\[0\] && String\(revised\[0\]\.updated\) >= newestThreshold\) addUnique\(revised\[0\]\)/);
-  assert.match(app, /最近追加・改訂した記事/);
-  assert.match(html, /app\.js\?v=20261231-1/);
-});
+const cards = require('../library-cards.js');
+const essay = (id, created, updated = created, extra = {}) => ({ id, title: id, created, updated, tags: [], ...extra });
+const ids = items => cards.latestEssays(items).map(item => item.id);
 
-test('Revised essays return to Archive after newer articles arrive', () => {
-  const vm = require('node:vm');
-  const script = read('app.js');
-  const fn = script.match(/function latestEssayIds\(\) \{[\s\S]*?\n\}/);
-  assert.ok(fn);
-  const essay = (id, created, updated = created) => ({ id, created, updated });
+test('The newest essay leads and a recent revision keeps one of the four places', () => {
   const items = [
     essay('revised', '2026-09-30', '2026-10-14'),
-    essay('a', '2026-10-14'), essay('b', '2026-10-14'),
+    essay('a', '2026-10-15'), essay('b', '2026-10-14'),
     essay('c', '2026-10-14'), essay('d', '2026-10-14')
   ];
-  const get = data => [...vm.runInNewContext(fn[0] + '\nlatestEssayIds()', { state: { essays: data } })];
-  assert.equal(get(items).length, 4);
-  assert.ok(get(items).includes('revised'));
-  const later = [...items, ...['w', 'x', 'y', 'z'].map(id => essay(id, '2026-10-15'))];
-  assert.ok(!get(later).includes('revised'));
+  assert.equal(ids(items).length, 4);
+  assert.equal(ids(items)[0], 'a');
+  assert.ok(ids(items).includes('revised'));
+  const later = [...items, ...['w', 'x', 'y', 'z'].map(id => essay(id, '2026-10-16'))];
+  assert.ok(!ids(later).includes('revised'), 'an old revision returns to the archive');
+});
+
+test('A revised essay keeps its reading-version badge', () => {
+  const html = cards.latestSection([essay('r', '2026-09-30', '2026-10-14', { versions: ['en-mix'] })]);
+  assert.match(html, /改訂 2026\.10\.14/);
+  assert.match(html, /EN MIX/);
+});
+
+test('Card titles are escaped and only break between phrases', () => {
+  assert.equal(cards.titleHtml('野々村真は、なぜスターの「星」か？'), '野々村真は、<wbr>なぜ<wbr>スターの<wbr>「星」か？');
+  assert.equal(cards.titleHtml('<b>お金'), '&lt;b&gt;お金');
+  const { essays } = JSON.parse(read('data/catalog.json'));
+  for (const item of essays) assert.doesNotMatch(cards.titleHtml(item.title), /^<wbr>|<wbr><wbr>|<wbr>$/, item.id);
+});
+
+test('index.html ships the same latest essays as the catalog', () => {
+  const { essays } = JSON.parse(read('data/catalog.json'));
+  const slot = read('index.html').match(/<!-- latest:start -->([\s\S]*?)<!-- latest:end -->/);
+  assert.ok(slot, 'index.html needs the latest slot');
+  assert.equal(slot[1].trim(), cards.latestSection(cards.latestEssays(essays)).trim());
+});
+
+test('Random reading draws from every matching essay, not only rendered cards', () => {
+  const ui = read('ui-enhancements.js');
+  assert.match(ui, /function candidateEssayIds[\s\S]*?filteredEssays\(\)/);
+  assert.doesNotMatch(ui, /visibleEssayIds/);
 });

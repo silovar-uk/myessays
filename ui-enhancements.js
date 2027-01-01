@@ -137,14 +137,12 @@
     window.scrollTo({ top: target, behavior: 'auto' });
   }
 
-  function visibleEssayIds({ uncompletedOnly = false } = {}) {
-    if (!essayGrid) return [];
-    const ids = [...essayGrid.querySelectorAll('[data-id]')]
-      .filter(card => !card.hidden && !card.closest('.library-section[hidden]'))
-      .map(card => card.dataset.id)
-      .filter(Boolean);
-    const uniqueIds = [...new Set(ids)];
-    return uncompletedOnly ? uniqueIds.filter(id => !isCompleted(id)) : uniqueIds;
+  // 画面に出ている行ではなく、いまの検索・絞り込み・読書状態に合う全記事を候補にする。
+  function candidateEssayIds({ uncompletedOnly = false } = {}) {
+    if (typeof state === 'undefined' || state.libraryStatus !== 'ready') return [];
+    const matchesStatus = window.MyEssaysReadingStatus?.matches || (() => true);
+    return filteredEssays().map(essay => essay.id)
+      .filter(id => matchesStatus(id) && !(uncompletedOnly && isCompleted(id)));
   }
 
   function allUncompletedEssayIds({ exclude = '' } = {}) {
@@ -190,22 +188,22 @@
   }
 
   function openRandomEssay() {
-    openRandomFrom(visibleEssayIds());
+    openRandomFrom(candidateEssayIds());
   }
 
   function openUnreadRandomEssay() {
-    openRandomFrom(visibleEssayIds({ uncompletedOnly: true }));
+    openRandomFrom(candidateEssayIds({ uncompletedOnly: true }));
   }
 
   function updateRandomActions() {
-    const visibleIds = visibleEssayIds();
-    const unreadIds = visibleEssayIds({ uncompletedOnly: true });
+    const candidateIds = candidateEssayIds();
+    const unreadIds = candidateEssayIds({ uncompletedOnly: true });
 
     if (randomEssay) {
-      randomEssay.disabled = visibleIds.length === 0;
-      randomEssay.setAttribute('aria-disabled', String(visibleIds.length === 0));
-      randomEssay.title = visibleIds.length
-        ? `現在の候補 ${visibleIds.length}本からランダムに1本読む`
+      randomEssay.disabled = candidateIds.length === 0;
+      randomEssay.setAttribute('aria-disabled', String(candidateIds.length === 0));
+      randomEssay.title = candidateIds.length
+        ? `現在の候補 ${candidateIds.length}本からランダムに1本読む`
         : '現在の条件では候補がありません';
     }
 
@@ -214,7 +212,7 @@
       unreadRandomEssay.setAttribute('aria-disabled', String(unreadIds.length === 0));
       unreadRandomEssay.title = unreadIds.length
         ? `現在の候補のうち未読了 ${unreadIds.length}本からランダムに1本読む`
-        : (visibleIds.length ? '現在の候補はすべて読了済みです' : '現在の条件では候補がありません');
+        : (candidateIds.length ? '現在の候補はすべて読了済みです' : '現在の条件では候補がありません');
       unreadRandomEssay.classList.toggle('is-empty', unreadIds.length === 0);
     }
 

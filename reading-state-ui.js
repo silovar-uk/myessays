@@ -225,6 +225,8 @@
         tab.classList.toggle('is-active', selected);
         tab.setAttribute('aria-pressed', String(selected));
       });
+      visibleArchiveCount = LIBRARY_PAGE_SIZE;
+      renderLibrary();
       scheduleLibrarySync();
     });
 
@@ -267,6 +269,14 @@
     return progressFor(id) === activeFilter;
   }
 
+  // ui-enhancements.js のランダム選択が、読書状態タブの条件を全記事に当てるために使う。
+  window.MyEssaysReadingStatus = { matches: matchesFilter, isActive: () => activeFilter !== 'all' };
+
+  function resonantCandidateIds() {
+    if (typeof state === 'undefined' || state.libraryStatus !== 'ready') return [];
+    return filteredEssays().map(essay => essay.id).filter(id => Number(resonanceFor(id) || 0) >= 4);
+  }
+
   function syncResonanceBadge(card, id) {
     const value = resonanceFor(id);
     let badge = card.querySelector('.reading-resonance-badge');
@@ -282,7 +292,7 @@
       badge.setAttribute('aria-label', `残った度 ${value} / 5`);
       const host = card.classList.contains('featured-card')
         ? card.querySelector('.featured-footer')
-        : card.querySelector('.archive-side');
+        : card.querySelector('.archive-meta');
       (host || card).appendChild(badge);
     }
 
@@ -320,34 +330,24 @@
     if (grid.getAttribute('aria-busy') === 'true') return;
 
     const cards = [...grid.querySelectorAll('[data-id]')];
-    if (!cards.length) return;
-
-    let visibleCount = 0;
-    cards.forEach(card => {
-      if (decorateCard(card)) visibleCount += 1;
-    });
+    cards.forEach(decorateCard);
 
     grid.querySelectorAll('.library-section').forEach(section => {
       const visibleCards = [...section.querySelectorAll('[data-id]')].filter(card => !card.hidden);
       section.hidden = visibleCards.length === 0;
-      if (section.classList.contains('archive-section') && activeFilter !== 'all') {
-        const count = section.querySelector('.section-heading span');
-        if (count) count.textContent = `${visibleCards.length} essays`;
-      }
     });
 
-    const resonantIds = cards
-      .map(card => card.dataset.id)
-      .filter(id => id && Number(resonanceFor(id) || 0) >= 4);
+    const resonantIds = resonantCandidateIds();
     const resonantRandom = document.getElementById('resonantRandomEssay');
     if (resonantRandom) resonantRandom.hidden = resonantIds.length < 3;
 
     if (activeFilter !== 'all') {
+      const total = filteredEssays().filter(essay => matchesFilter(essay.id)).length;
       const resultCount = document.getElementById('resultCount');
-      if (resultCount) resultCount.textContent = `${visibleCount} essays · 読書状態で絞り込み`;
+      if (resultCount) resultCount.textContent = `${total} essays · 読書状態で絞り込み`;
       const empty = document.getElementById('emptyState');
       if (empty) {
-        empty.hidden = visibleCount > 0;
+        empty.hidden = total > 0;
         empty.textContent = activeFilter === 'memo'
           ? 'メモのある論考はまだない。'
           : activeFilter === 'resonance'
@@ -481,22 +481,7 @@
 
     const resonantRandomEssay = document.getElementById('resonantRandomEssay');
     resonantRandomEssay?.addEventListener('click', event => {
-      const ids = [...document.querySelectorAll('#essayGrid [data-id]')]
-        .map(card => card.dataset.id)
-        .filter(id => id && Number(resonanceFor(id) || 0) >= 4);
-      if (!ids.length) return;
-      event.preventDefault();
-      event.stopImmediatePropagation();
-      const id = ids[Math.floor(Math.random() * ids.length)];
-      location.hash = `#/essay/${encodeURIComponent(id)}`;
-    }, { capture: true });
-
-    const randomEssay = document.getElementById('randomEssay');
-    randomEssay?.addEventListener('click', event => {
-      if (activeFilter === 'all') return;
-      const ids = [...document.querySelectorAll('#essayGrid [data-id]:not([hidden])')]
-        .map(card => card.dataset.id)
-        .filter(Boolean);
+      const ids = resonantCandidateIds();
       if (!ids.length) return;
       event.preventDefault();
       event.stopImmediatePropagation();
