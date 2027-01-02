@@ -41,10 +41,26 @@ main.innerHTML=`<div class="home-content">
 }
 function source(s){ if(Array.isArray(s))return s;let row=DB.sources[s];return row?[row[0]+'「'+row[1]+'」',row[3]]:[s,'']}
 function citations(refs){let known=new Set;return `<div class="citations">${refs.map(source).filter(x=>x[1]&&!known.has(x[1])&&known.add(x[1])).map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t)}</a>`).join('')}</div>`}
+// 数字と単位が別の行に分かれないようにする。
+function readingText(text){
+  return esc(text).replace(/(?:[0-9]+(?:,[0-9]{3})*(?:\.[0-9]+)?)(?:億円|万円|万人|千人|ホール|ヤード|大会|ポイント|時間|[年月日時分人円歳代回打位倍本球勝組個場％])/g,'<span class="qty">$&</span>');
+}
+// 検索用の原文には触れず、表示するときだけ一致箇所を強調する。
+function emphasize(text,phrases=[]){
+  let html='',offset=0;
+  for(const phrase of phrases){
+    if(!phrase)continue;
+    const start=text.indexOf(phrase,offset);
+    if(start<0)continue;
+    html+=readingText(text.slice(offset,start))+'<strong>'+readingText(phrase)+'</strong>';
+    offset=start+phrase.length;
+  }
+  return html+readingText(text.slice(offset));
+}
 function article(r){
 let {id,ask,head,body,state,refs,method,check}=r;
-return `<details class="paper" id="q${id}"><summary><span class="qnum">${id}</span><span>${esc(ask)}<small>${esc(head)}</small></span><i></i></summary><div class="essay">
-<span class="stamp">${state==='確認'?'公開資料で確認':state}</span>${body.split(/\n+/).filter(Boolean).map(p=>`<p>${esc(p)}</p>`).join('')}
+return `<details class="paper" id="q${id}"><summary><span class="qnum">${id}</span><span>${readingText(ask)}<small>${readingText(head)}</small></span><i></i></summary><div class="essay">
+<span class="stamp">${state==='確認'?'公開資料で確認':state}</span>${emphasize(body,noteEmphasis[id]).split(/\n+/).filter(Boolean).map(p=>`<p>${p}</p>`).join('')}
 <h4>出典・関連資料</h4>${citations(refs)}
 <details class="method"><summary>調査の続け方</summary><p>${esc(method)}<br>${esc(check)}</p></details>
 </div></details>`
